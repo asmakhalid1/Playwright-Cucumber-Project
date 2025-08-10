@@ -1,0 +1,22 @@
+{
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.1.0",
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^24.1.0",
+    "ts-node": "^10.9.2"
+  },
+  "name": "paywright-cucumber-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "playwright": "^1.54.2",
+    "playwright-core": "^1.54.2"
+  },
+  "scripts": {
+    "test": "cucumber-js test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
