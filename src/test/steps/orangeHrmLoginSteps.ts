@@ -6,12 +6,12 @@ Given('user is on the OrangeHRM login page', async function () {
     await pageFixture.page.goto("https://opensource-demo.orangehrmlive.com");
 });
 
-When('user enters valid username', async function () {
-    await pageFixture.page.locator('[name="username"]').fill("Admin");
+When('user enters valid username {string}', async function (username:string) {
+    await pageFixture.page.locator('[name="username"]').fill(username);
 });
 
-When('user enters valid password', async function () {
-    await pageFixture.page.locator('[name="password"]').fill("admin123");
+When('user enters valid password {string}', async function (password:string) {
+    await pageFixture.page.locator('[name="password"]').fill(password);
 });
 
 When('user clicks on login button', async function () {

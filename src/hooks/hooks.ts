@@ -1,4 +1,4 @@
-import {Before, After} from '@cucumber/cucumber'
+import {Before, After, Status} from '@cucumber/cucumber'
 import {Browser, Page, expect, chromium} from '@playwright/test'
 import { pageFixture } from './pageFixture'
 let browser : Browser;
@@ -8,7 +8,12 @@ Before(async function(){
     page = await browser.newPage();
     pageFixture.page = page;
 })
-After(async function(){
+After(async function({pickle, result}){
+    //screenshot only for failure
+    if(result?.status == Status.FAILED){
+        const image = await pageFixture.page.screenshot({path:`./test-result/screenshots/${pickle.name}.png`, type:"png"});
+        await this.attach(image,"image/png");
+    }
     await page.close();
     await browser.close();
 })

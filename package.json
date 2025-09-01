@@ -3,6 +3,9 @@
     "@cucumber/cucumber": "^12.1.0",
     "@playwright/test": "^1.54.2",
     "@types/node": "^24.1.0",
+    "mkdirp": "^3.0.1",
+    "multiple-cucumber-html-reporter": "^3.9.3",
+    "rimraf": "^6.0.1",
     "ts-node": "^10.9.2"
   },
   "name": "paywright-cucumber-project",
@@ -13,7 +16,14 @@
     "playwright-core": "^1.54.2"
   },
   "scripts": {
-    "test": "cucumber-js test"
+    "clean:reports": "rimraf test-result && mkdirp test-result",
+    "generate:reports": "node reportGenerate.js",
+    "pretest": "npm run clean:reports",
+    "posttest": "npm run generate:reports",
+    "execute:script": "cucumber-js test",
+    "execute:script:failed": "cucumber-js -p rerun @rerun.txt",
+    "test": "npm run execute:script || npm run posttest",
+    "test:failed": "npm run execute:script:failed || npm run posttest"
   },
   "keywords": [],
   "author": "",
